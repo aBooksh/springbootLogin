@@ -16,7 +16,7 @@ import java.util.function.Function;
 
 @Service
 public class JwtService {
-    private static final String SECRET_KEY = "f5e75dd3a5d18af013d101922f60741c035921c514e8559d160019fab87aba22";
+    private static final String SECRET_KEY = "3cfa76ef14937c1c0ea519bd449fee7e3d9f8e6b7f0a4b5c8e2d1a9f6c8b5a4e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3e2d1c0b9a8f7e6d5c4b3a2e1";
 
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
@@ -39,7 +39,7 @@ public class JwtService {
                 .setClaims(extraClaims)
                 .setSubject(userDetails.getUsername())
                 .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis()+100*60*24))
+                .setExpiration(new Date(System.currentTimeMillis()+100*60*60*24))
                 .signWith(getSignInKey(),SignatureAlgorithm.HS256)
                 .compact();
     }
